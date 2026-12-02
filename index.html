@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GABDM | Fotografía, Diseño 3D, Animación, Video y Edición</title>
+  <meta name="description" content="Portafolio y servicios personales de GABDM: emprendimiento iniciado en 2024 en fotografía, diseño 3D, animación, video y edición, con 3 años consecutivos junto a la Fundación Cultural Ayawasca en los Carnavales de Negros y Blancos." />
+
+  <!-- Favicon con el logotipo de GABDM -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='22' fill='%23171717'/%3E%3Cpath d='M98 36 C82 32, 62 24, 52 19 L22 72 C36 96, 68 105, 89 88 C104 75, 104 51, 88 39 C75 30, 56 33, 48 45 C42 54, 46 66, 56 69' fill='none' stroke='%23F3F0E9' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Krona One + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'gab-bg': '#171717',
+            'gab-card': '#242424',
+            'gab-title': '#F3F0E9',
+            'gab-text': '#D9D9D9',
+            'gab-accent': '#FF603D',
+            'gab-icon': '#A78BFA',
+            'gab-border': '#393939',
+          },
+          fontFamily: {
+            krona: ['"Krona One"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #171717;
+      color: #D9D9D9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-krona {
+      font-family: 'Krona One', sans-serif;
+      color: #F3F0E9;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #171717;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #393939;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF603D;
+    }
+
+    /* Intro Splash Animation */
+    #intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #171717;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #intro-splash.intro-hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    @keyframes logoDraw {
+      0% {
+        stroke-dashoffset: 420;
+        opacity: 0.35;
+      }
+      70% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+
+    @keyframes logoGlowPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 0 rgba(255, 96, 61, 0));
+        transform: scale(1);
+      }
+      50% {
+        filter: drop-shadow(0 0 22px rgba(255, 96, 61, 0.28));
+        transform: scale(1.03);
+      }
+    }
+
+    @keyframes introProgress {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    .intro-logo-box {
+      animation: logoGlowPulse 2.1s ease-in-out infinite;
+    }
+
+    .intro-path-anim {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: logoDraw 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .intro-progress-bar {
+      animation: introProgress 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Hero Float */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Card hover transition */
+    .service-card {
+      background-color: #242424;
+      border: 1px solid #393939;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .service-card:hover {
+      border-color: #FF603D;
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px -15px rgba(255, 96, 61, 0.16);
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      background-color: #FF603D;
+      color: #F3F0E9;
+      font-family: 'Krona One', sans-serif;
+      transition: all 0.25s ease;
+    }
+    .btn-primary:hover {
+      background-color: #ff7354;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(255, 96, 61, 0.45);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Filter Pill */
+    .filter-btn {
+      background-color: #242424;
+      color: #D9D9D9;
+      border: 1px solid #393939;
+      transition: all 0.25s ease;
+    }
+    .filter-btn:hover {
+      border-color: #A78BFA;
+      color: #F3F0E9;
+    }
+    .filter-btn.active {
+      background-color: #FF603D;
+      border-color: #FF603D;
+      color: #F3F0E9;
+    }
+
+    /* Portfolio Item */
+    .portfolio-item {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Drag & Drop Zone */
+    .drop-zone-active {
+      border-color: #FF603D !important;
+      background-color: rgba(255, 96, 61, 0.08) !important;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background-color: rgba(23, 23, 23, 0.88);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#FF603D] selection:text-[#F3F0E9]">
+
+  <!-- =========================================================
+       PANTALLA DE INTRODUCCIÓN ANIMADA CON EL LOGO DE GABDM
+       ========================================================= -->
+  <div id="intro-splash" role="dialog" aria-label="Cargando GABDM">
+    <div class="flex flex-col items-center px-6 text-center max-w-sm w-full">
+      <div class="intro-logo-box w-28 h-28 rounded-2xl bg-[#0B0B0B] border border-[#393939] flex items-center justify-center mb-6 shadow-2xl">
+        <span data-gabdm-logo="intro" class="w-20 h-20 flex items-center justify-center"></span>
+      </div>
+
+      <div class="font-krona text-2xl tracking-wider text-[#F3F0E9] mb-1">
+        GABDM<span class="text-[#FF603D]">.</span>
+      </div>
+      <p class="text-xs uppercase tracking-[0.22em] text-[#D9D9D9] mb-6">
+        Emprendimiento desde 2024
+      </p>
+
+      <div class="w-48 h-1 rounded-full bg-[#242424] overflow-hidden border border-[#393939] mb-5">
+        <div class="intro-progress-bar h-full bg-[#FF603D]"></div>
+      </div>
+
+      <button type="button" onclick="dismissIntro()" class="text-[11px] font-krona text-[#D9D9D9] hover:text-[#FF603D] transition-colors">
+        Saltar animación →
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       HEADER / NAVEGACIÓN PRINCIPAL
+       Orden: Inicio • Nosotros • Servicios • Portafolio • Contáctanos
+       ========================================================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#171717]/95 backdrop-blur-md border-b border-[#393939] transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg bg-[#0B0B0B] border border-[#393939] group-hover:border-[#FF603D] flex items-center justify-center transition-colors overflow-hidden">
+            <span data-gabdm-logo="header" class="w-8 h-8 flex items-center justify-center"></span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-krona text-lg tracking-wider text-[#F3F0E9] leading-none">
+              GABDM<span class="text-[#FF603D]">.</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-[#D9D9D9] mt-1">Creador Visual & 3D</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation (Exact Order) -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#inicio" class="text-sm font-medium text-[#D9D9D9] hover:text-[#FF603D] transition-colors">Inicio</a>
+          <a href="#nosotros" class="text-sm font-medium text-[#D9D9D9] hover:text-[#FF603D] transition-colors">Nosotros</a>
+          <a href="#servicios" class="text-sm font-medium text-[#D9D9D9] hover:text-[#FF603D] transition-colors">Servicios</a>
+          <a href="#portafolio" class="text-sm font-medium text-[#D9D9D9] hover:text-[#FF603D] transition-colors">Portafolio</a>
+          <a href="#contactanos" class="text-sm font-medium text-[#D9D9D9] hover:text-[#FF603D] transition-colors">Contáctanos</a>
+        </nav>
+
+        <!-- Primary CTA -->
+        <div class="hidden md:flex items-center gap-4">
+          <a href="#contactanos" class="btn-primary text-xs px-5 py-3 rounded-lg inline-flex items-center gap-2">
+            <span>Contáctanos</span>
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-lg bg-[#242424] border border-[#393939] text-[#F3F0E9] hover:border-[#FF603D]">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation (Exact Order) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#242424] border-b border-[#393939] px-4 pt-3 pb-6 space-y-3">
+      <a href="#inicio" class="mobile-link block py-2.5 px-3 rounded-lg text-sm font-medium text-[#F3F0E9] hover:bg-[#171717]">Inicio</a>
+      <a href="#nosotros" class="mobile-link block py-2.5 px-3 rounded-lg text-sm font-medium text-[#D9D9D9] hover:bg-[#171717]">Nosotros</a>
+      <a href="#servicios" class="mobile-link block py-2.5 px-3 rounded-lg text-sm font-medium text-[#D9D9D9] hover:bg-[#171717]">Servicios</a>
+      <a href="#portafolio" class="mobile-link block py-2.5 px-3 rounded-lg text-sm font-medium text-[#D9D9D9] hover:bg-[#171717]">Portafolio</a>
+      <a href="#contactanos" class="mobile-link block py-2.5 px-3 rounded-lg text-sm font-medium text-[#D9D9D9] hover:bg-[#171717]">Contáctanos</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       1. INICIO (HERO)
+       ========================================================= -->
+  <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-[#393939] overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none opacity-25" style="background-image: radial-gradient(#393939 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-7 reveal-on-scroll is-visible">
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#242424] border border-[#393939]">
+            <span class="w-2 h-2 rounded-full bg-[#FF603D] animate-pulse"></span>
+            <span class="text-xs font-semibold tracking-wider uppercase text-[#F3F0E9]">
+              Emprendimiento desde 2024 • Fotografía • 3D • Animación • Video • Edición
+            </span>
+          </div>
+
+          <h1 class="font-krona text-3xl sm:text-4xl lg:text-[42px] leading-[1.22] text-[#F3F0E9]">
+            Hola, soy <span class="text-[#FF603D]">GABDM</span>: creo piezas visuales con impacto
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#D9D9D9] leading-relaxed max-w-2xl">
+            Trabajo de forma directa y personalizada combinando <strong class="text-[#FF603D] font-semibold">fotografía, diseño en 3D, animación, video y edición</strong> para dar visibilidad digital, fortalecer el posicionamiento de cada proyecto y conectar con nuevos públicos.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="#contactanos" class="btn-primary text-xs sm:text-sm px-7 py-4 rounded-xl inline-flex items-center justify-center gap-3">
+              <span>Escríbeme</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#portafolio" class="px-7 py-4 rounded-xl bg-[#242424] border border-[#393939] hover:border-[#A78BFA] text-[#F3F0E9] font-krona text-xs sm:text-sm inline-flex items-center justify-center gap-3 transition-all">
+              <i data-lucide="layers" class="w-4 h-4 text-[#A78BFA]"></i>
+              <span>Ver Portafolio</span>
+            </a>
+          </div>
+
+          <!-- Service Quick Tags -->
+          <div class="pt-4 border-t border-[#393939] flex flex-wrap gap-x-6 gap-y-2 text-xs text-[#D9D9D9]">
+            <span class="flex items-center gap-1.5"><i data-lucide="camera" class="w-4 h-4 text-[#A78BFA]"></i> Fotografía</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="box" class="w-4 h-4 text-[#A78BFA]"></i> Diseño 3D</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4 text-[#A78BFA]"></i> Animación</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="video" class="w-4 h-4 text-[#A78BFA]"></i> Video</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="sliders" class="w-4 h-4 text-[#A78BFA]"></i> Edición</span>
+          </div>
+        </div>
+
+        <!-- Right Visual Composition -->
+        <div class="lg:col-span-5 reveal-on-scroll is-visible">
+          <div class="relative bg-[#242424] border border-[#393939] rounded-2xl p-6 shadow-2xl animate-float">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-[#393939]">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-[#FF603D]"></span>
+                <span class="w-3 h-3 rounded-full bg-[#A78BFA]"></span>
+                <span class="w-3 h-3 rounded-full bg-[#393939]"></span>
+              </div>
+              <span class="text-[11px] font-mono text-[#D9D9D9]">GABDM_PERSONAL_REEL.3D</span>
+            </div>
+
+            <div class="relative rounded-xl bg-[#171717] border border-[#393939] p-5 overflow-hidden">
+              <svg viewBox="0 0 400 290" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M40 220 L200 140 L360 220 L200 280 Z" stroke="#393939" stroke-width="1.2" fill="#242424" fill-opacity="0.4"/>
+                <path d="M120 180 L280 250 M280 180 L120 250" stroke="#393939" stroke-width="1" stroke-dasharray="4 4"/>
+
+                <polygon points="200,55 275,98 200,141 125,98" fill="#242424" stroke="#A78BFA" stroke-width="2"/>
+                <polygon points="125,98 200,141 200,225 125,182" fill="#171717" stroke="#A78BFA" stroke-width="2"/>
+                <polygon points="275,98 200,141 200,225 275,182" fill="#242424" stroke="#FF603D" stroke-width="2"/>
+
+                <circle cx="200" cy="141" r="24" stroke="#FF603D" stroke-width="2" stroke-dasharray="5 3"/>
+                <circle cx="200" cy="141" r="8" fill="#FF603D"/>
+
+                <rect x="26" y="26" width="84" height="62" rx="10" fill="#242424" stroke="#393939" stroke-width="1.5"/>
+                <circle cx="68" cy="57" r="18" stroke="#A78BFA" stroke-width="2"/>
+                <circle cx="68" cy="57" r="8" fill="#FF603D" fill-opacity="0.8"/>
+
+                <rect x="262" y="218" width="120" height="54" rx="8" fill="#242424" stroke="#393939" stroke-width="1.5"/>
+                <rect x="274" y="232" width="52" height="8" rx="4" fill="#FF603D"/>
+                <rect x="332" y="232" width="38" height="8" rx="4" fill="#A78BFA"/>
+                <rect x="274" y="248" width="96" height="8" rx="4" fill="#393939"/>
+                <line x1="315" y1="224" x2="315" y2="266" stroke="#F3F0E9" stroke-width="1.5"/>
+              </svg>
+
+              <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+                <div class="bg-[#242424] border border-[#393939] rounded-lg p-2.5">
+                  <div class="font-krona text-xs text-[#FF603D]">4K / RAW</div>
+                  <div class="text-[11px] text-[#D9D9D9] mt-0.5">Fotografía & Video</div>
+                </div>
+                <div class="bg-[#242424] border border-[#393939] rounded-lg p-2.5">
+                  <div class="font-krona text-xs text-[#A78BFA]">3D / CGI</div>
+                  <div class="text-[11px] text-[#D9D9D9] mt-0.5">Renders & Modelado</div>
+                </div>
+                <div class="bg-[#242424] border border-[#393939] rounded-lg p-2.5">
+                  <div class="font-krona text-xs text-[#F3F0E9]">VFX</div>
+                  <div class="text-[11px] text-[#D9D9D9] mt-0.5">Animación & Edición</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. NOSOTROS (HISTORIA DESDE 2024 Y EVOLUCIÓN DE GABDM)
+       ========================================================= -->
+  <section id="nosotros" class="py-20 lg:py-28 border-b border-[#393939]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Left Narrative -->
+        <div class="lg:col-span-6 space-y-6 reveal-on-scroll">
+          <span class="text-xs font-krona uppercase tracking-widest text-[#FF603D] block">
+            Nosotros • Historia desde 2024
+          </span>
+          <h2 class="font-krona text-2xl sm:text-3xl text-[#F3F0E9] leading-snug">
+            Un emprendimiento nacido en <span class="text-[#FF603D]">2024</span> que evoluciona con cada proyecto
+          </h2>
+          <p class="text-[#D9D9D9] leading-relaxed">
+            <strong class="text-[#F3F0E9]">GABDM</strong> comenzó en <strong class="text-[#FF603D]">2024</strong> como un emprendimiento personal impulsado por la curiosidad y el aprendizaje constante. Lo que inició con los primeros conocimientos técnicos y la exploración visual fue creciendo a partir de la práctica real, el perfeccionamiento de flujos de trabajo y la incorporación progresiva de nuevos servicios.
+          </p>
+          <p class="text-[#D9D9D9] leading-relaxed">
+            Con el paso del tiempo, pasamos de dar los primeros pasos técnicos a integrar <strong class="text-[#F3F0E9]">edición, animación, fotografía, video y diseño en 3D</strong>, sumando además <strong class="text-[#FF603D]">tres años consecutivos</strong> acompañando a la <strong class="text-[#F3F0E9]">Fundación Cultural Ayawasca</strong> en los <strong class="text-[#F3F0E9]">Carnavales de Negros y Blancos</strong> con las propuestas <strong class="text-[#A78BFA]">Allpa Manta</strong>, <strong class="text-[#A78BFA]">Zara: por los caminos del maíz, una historia de los mindalaes del Galeras</strong> y <strong class="text-[#A78BFA]">Allpa Taki</strong>, participando con este colectivo en la <strong class="text-[#FF603D]">edición número 100 del Carnaval de Negros y Blancos</strong>.
+          </p>
+
+          <!-- Evolution Timeline -->
+          <div class="space-y-4 pt-2">
+            <div class="bg-[#242424] border border-[#393939] rounded-xl p-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-[#171717] border border-[#FF603D] flex items-center justify-center shrink-0 font-krona text-xs text-[#FF603D]">
+                2024
+              </div>
+              <div>
+                <h3 class="font-krona text-xs sm:text-sm text-[#F3F0E9]">Inicio del emprendimiento y bases técnicas</h3>
+                <p class="text-xs text-[#D9D9D9] mt-1 leading-relaxed">
+                  Primeros conocimientos técnicos, experimentación visual y construcción de criterio propio para resolver necesidades reales de comunicación.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-[#242424] border border-[#393939] rounded-xl p-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-[#171717] border border-[#A78BFA] flex items-center justify-center shrink-0 font-krona text-xs text-[#A78BFA]">
+                02
+              </div>
+              <div>
+                <h3 class="font-krona text-xs sm:text-sm text-[#F3F0E9]">Consolidación en procesos y práctica real</h3>
+                <p class="text-xs text-[#D9D9D9] mt-1 leading-relaxed">
+                  Fortalecimiento en edición, fotografía y video, aplicando narrativa visual y ritmo en proyectos exigentes como los Carnavales de Negros y Blancos junto a la Fundación Cultural Ayawasca.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-[#242424] border border-[#393939] rounded-xl p-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-[#171717] border border-[#FF603D] flex items-center justify-center shrink-0 font-krona text-xs text-[#FF603D]">
+                03
+              </div>
+              <div>
+                <h3 class="font-krona text-xs sm:text-sm text-[#F3F0E9]">Incorporación de nuevos servicios: Animación y 3D</h3>
+                <p class="text-xs text-[#D9D9D9] mt-1 leading-relaxed">
+                  Ampliación del alcance hacia animación digital y modelado/diseño en 3D para ofrecer una propuesta más completa, moderna y adaptable a distintos entornos digitales.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Cards -->
+        <div class="lg:col-span-6 space-y-5 reveal-on-scroll">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="bg-[#242424] border border-[#393939] rounded-2xl p-7">
+              <div class="font-krona text-3xl text-[#FF603D] mb-2">2024</div>
+              <div class="font-krona text-sm text-[#F3F0E9] mb-2">Año de Fundación</div>
+              <p class="text-xs text-[#D9D9D9] leading-relaxed">
+                Nacimiento del emprendimiento GABDM y primeros pasos en formación técnica y creación visual.
+              </p>
+            </div>
+            <div class="bg-[#242424] border border-[#393939] rounded-2xl p-7">
+              <div class="font-krona text-3xl text-[#A78BFA] mb-2">3 Años</div>
+              <div class="font-krona text-sm text-[#F3F0E9] mb-2">Con Fundación Ayawasca</div>
+              <p class="text-xs text-[#D9D9D9] leading-relaxed">
+                Tres años consecutivos en Carnavales de Negros y Blancos con Allpa Manta, Zara: por los caminos del maíz, una historia de los mindalaes del Galeras y Allpa Taki (edición 100 con el colectivo).
+              </p>
+            </div>
+            <div class="bg-[#242424] border border-[#393939] rounded-2xl p-7">
+              <div class="font-krona text-3xl text-[#F3F0E9] mb-2">5 Áreas</div>
+              <div class="font-krona text-sm text-[#F3F0E9] mb-2">Servicios en Evolución</div>
+              <p class="text-xs text-[#D9D9D9] leading-relaxed">
+                De los fundamentos técnicos a fotografía, edición, video, animación y diseño 3D.
+              </p>
+            </div>
+            <div class="bg-[#242424] border border-[#393939] rounded-2xl p-7">
+              <div class="font-krona text-3xl text-[#FF603D] mb-2">100%</div>
+              <div class="font-krona text-sm text-[#F3F0E9] mb-2">Trato Personalizado</div>
+              <p class="text-xs text-[#D9D9D9] leading-relaxed">
+                Acompañamiento directo en cada etapa para dar visibilidad y posicionamiento a tu proyecto.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-[#242424] border border-[#393939] rounded-2xl p-6 flex items-start gap-4">
+            <i data-lucide="trending-up" class="w-6 h-6 text-[#A78BFA] shrink-0 mt-1"></i>
+            <div>
+              <h3 class="font-krona text-sm text-[#F3F0E9] mb-1.5">Crecimiento continuo orientado a resultados</h3>
+              <p class="text-xs sm:text-sm text-[#D9D9D9] leading-relaxed">
+                Cada etapa desde 2024 ha servido para perfeccionar la técnica y sumar nuevas herramientas visuales que ayuden a personas, marcas y proyectos culturales a destacar en el entorno digital.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. SERVICIOS (5 PILARES DE GABDM)
+       ========================================================= -->
+  <section id="servicios" class="py-20 lg:py-28 border-b border-[#393939]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14 reveal-on-scroll">
+        <span class="text-xs font-krona uppercase tracking-widest text-[#FF603D] block mb-3">
+          Servicios
+        </span>
+        <h2 class="font-krona text-2xl sm:text-3xl lg:text-4xl text-[#F3F0E9] leading-snug">
+          Herramientas visuales para <span class="text-[#FF603D]">dar vida</span> a tus ideas
+        </h2>
+        <p class="mt-4 text-[#D9D9D9] text-base leading-relaxed">
+          Servicios pensados para fortalecer la presencia digital de marcas, artistas, emprendedores y proyectos culturales.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="service-card rounded-2xl p-7 flex flex-col justify-between reveal-on-scroll">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-[#171717] border border-[#393939] flex items-center justify-center mb-6">
+              <i data-lucide="camera" class="w-6 h-6 text-[#A78BFA]"></i>
+            </div>
+            <h3 class="font-krona text-lg text-[#F3F0E9] mb-3">Fotografía Profesional</h3>
+            <p class="text-sm text-[#D9D9D9] leading-relaxed mb-5">
+              Captura de retratos, productos, puestas en escena y proyectos culturales con iluminación cuidada y retoque de alta resolución.
+            </p>
+            <ul class="space-y-2 text-xs text-[#D9D9D9] border-t border-[#393939] pt-4 mb-6">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D]"></span> Fotografía editorial, de producto y eventos</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D]"></span> Registro visual de propuestas creativas</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D]"></span> Revelado y acabado listo para publicar</li>
+            </ul>
+          </div>
+          <button onclick="openServiceModal('fotografia')" class="w-full py-3 px-4 rounded-xl bg-[#171717] border border-[#393939] hover:border-[#FF603D] text-xs font-krona text-[#F3F0E9] flex items-center justify-between transition-colors">
+            <span>Ver detalles</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#FF603D]"></i>
+          </button>
+        </article>
+
+        <article class="service-card rounded-2xl p-7 flex flex-col justify-between reveal-on-scroll">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-[#171717] border border-[#393939] flex items-center justify-center mb-6">
+              <i data-lucide="box" class="w-6 h-6 text-[#A78BFA]"></i>
+            </div>
+            <h3 class="font-krona text-lg text-[#F3F0E9] mb-3">Diseño y Modelado 3D</h3>
+            <p class="text-sm text-[#D9D9D9] leading-relaxed mb-5">
+              Creación de modelos tridimensionales, texturas y renders detallados para visualizar productos, conceptos y escenas digitales.
+            </p>
+            <ul class="space-y-2 text-xs text-[#D9D9D9] border-t border-[#393939] pt-4 mb-6">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D]"></span> Renders de producto y conceptos visuales</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D]"></span> Modelado y activos tridimensionales</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D]"></span> Iluminación y presentación en alta calidad</li>
+            </ul>
+          </div>
+          <button onclick="openServiceModal('diseno3d')" class="w-full py-3 px-4 rounded-xl bg-[#171717] border border-[#393939] hover:border-[#FF603D] text-xs font-krona text-[#F3F0E9] flex items-center justify-between transition-colors">
+            <span>Ver detalles</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#FF603D]"></i>
+          </button>
+        </article>
+
+        <article class="service-card rounded-2xl p-7 flex flex-col justify-between reveal-on-scroll">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-[#171717] border border-[#393939] flex items-center justify-center mb-6">
+              <i data-lucide="sparkles" class="w-6 h-6 text-[#A78BFA]"></i>
+            </div>
+            <h3 class="font-krona text-lg text-[#F3F0E9] mb-3">Animación Digital</h3>
+            <p class="text-sm text-[#D9D9D9] leading-relaxed mb-5">
+              Motion graphics y piezas animadas que aportan dinamismo, ritmo y narrativa visual a proyectos creativos, marcas y redes sociales.
+            </p>
+            <ul class="space-y-2 text-xs text-[#D9D9D9] border-t border-[#393939] pt-4 mb-6">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D]"></span> Motion graphics y narrativa animada</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D]"></span> Animación de elementos y logotipos</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D]"></span> Piezas visuales de alto impacto</li>
+            </ul>
+          </div>
+          <button onclick="openServiceModal('animacion')" class="w-full py-3 px-4 rounded-xl bg-[#171717] border border-[#393939] hover:border-[#FF603D] text-xs font-krona text-[#F3F0E9] flex items-center justify-between transition-colors">
+            <span>Ver detalles</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#FF603D]"></i>
+          </button>
+        </article>
+
+        <article class="service-card rounded-2xl p-7 flex flex-col justify-between reveal-on-scroll">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-[#171717] border border-[#393939] flex items-center justify-center mb-6">
+              <i data-lucide="video" class="w-6 h-6 text-[#A78BFA]"></i>
+            </div>
+            <h3 class="font-krona text-lg text-[#F3F0E9] mb-3">Producción de Video</h3>
+            <p class="text-sm text-[#D9D9D9] leading-relaxed mb-5">
+              Realización audiovisual desde la planeación hasta la captura: cobertura de propuestas culturales, videos promocionales y cápsulas digitales.
+            </p>
+            <ul class="space-y-2 text-xs text-[#D9D9D9] border-t border-[#393939] pt-4 mb-6">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D]"></span> Registro audiovisual cultural y de marca</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D]"></span> Videos promocionales y cápsulas dinámicas</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D]"></span> Dirección visual y encuadre narrativo</li>
+            </ul>
+          </div>
+          <button onclick="openServiceModal('video')" class="w-full py-3 px-4 rounded-xl bg-[#171717] border border-[#393939] hover:border-[#FF603D] text-xs font-krona text-[#F3F0E9] flex items-center justify-between transition-colors">
+            <span>Ver detalles</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#FF603D]"></i>
+          </button>
+        </article>
+
+        <article class="service-card rounded-2xl p-7 flex flex-col justify-between reveal-on-scroll">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-[#171717] border border-[#393939] flex items-center justify-center mb-6">
+              <i data-lucide="sliders" class="w-6 h-6 text-[#A78BFA]"></i>
+            </div>
+            <h3 class="font-krona text-lg text-[#F3F0E9] mb-3">Edición y Postproducción</h3>
+            <p class="text-sm text-[#D9D9D9] leading-relaxed mb-5">
+              Montaje, ritmo, color y sonido para transformar grabaciones en piezas audiovisuales fluidas, coherentes y listas para difusión.
+            </p>
+            <ul class="space-y-2 text-xs text-[#D9D9D9] border-t border-[#393939] pt-4 mb-6">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D]"></span> Montaje narrativo y corrección de color</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D]"></span> Sincronización y diseño sonoro</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D]"></span> Exportación en distintos formatos digitales</li>
+            </ul>
+          </div>
+          <button onclick="openServiceModal('edicion')" class="w-full py-3 px-4 rounded-xl bg-[#171717] border border-[#393939] hover:border-[#FF603D] text-xs font-krona text-[#F3F0E9] flex items-center justify-between transition-colors">
+            <span>Ver detalles</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#FF603D]"></i>
+          </button>
+        </article>
+
+        <article class="rounded-2xl p-7 bg-[#242424] border-2 border-dashed border-[#FF603D]/60 flex flex-col justify-between reveal-on-scroll">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-[#FF603D]/15 border border-[#FF603D] flex items-center justify-center mb-6">
+              <i data-lucide="mail" class="w-6 h-6 text-[#FF603D]"></i>
+            </div>
+            <h3 class="font-krona text-lg text-[#F3F0E9] mb-3">¿Tienes una idea o proyecto?</h3>
+            <p class="text-sm text-[#D9D9D9] leading-relaxed mb-5">
+              Conversemos directamente para definir cómo fotografía, 3D, animación, video o edición pueden impulsar tu propuesta.
+            </p>
+          </div>
+          <a href="#contactanos" class="btn-primary w-full py-3.5 px-4 rounded-xl text-xs text-center inline-flex items-center justify-center gap-2">
+            <span>Ir a Contáctanos</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. PORTAFOLIO (EDITABLE DESDE LA WEB: FOTOS, VIDEOS Y ETIQUETAS)
+       ========================================================= -->
+  <section id="portafolio" class="py-20 lg:py-28 border-b border-[#393939]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header & Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal-on-scroll">
+        <div>
+          <span class="text-xs font-krona uppercase tracking-widest text-[#FF603D] block mb-3">
+            Portafolio
+          </span>
+          <h2 class="font-krona text-2xl sm:text-3xl lg:text-4xl text-[#F3F0E9]">
+            Trabajos y <span class="text-[#FF603D]">experiencias</span>
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="openUploadModal()" class="btn-primary text-xs px-5 py-3.5 rounded-xl inline-flex items-center gap-2.5 shadow-lg">
+            <i data-lucide="image-plus" class="w-4 h-4"></i>
+            <span>Agregar Fotos o Videos</span>
+          </button>
+          <button onclick="resetPortfolioDefaults()" class="px-4 py-3.5 rounded-xl bg-[#242424] border border-[#393939] hover:border-[#A78BFA] text-xs font-krona text-[#D9D9D9] hover:text-[#F3F0E9] inline-flex items-center gap-2 transition-colors" title="Restaurar proyectos iniciales">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-[#A78BFA]"></i>
+            <span>Restaurar base</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Highlight Banner -->
+      <div class="mb-8 p-5 sm:p-6 rounded-2xl bg-[#242424] border border-[#393939] flex flex-col lg:flex-row lg:items-center justify-between gap-5 reveal-on-scroll">
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#171717] border border-[#A78BFA]/50 flex items-center justify-center shrink-0">
+            <i data-lucide="award" class="w-6 h-6 text-[#A78BFA]"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="text-[11px] font-krona uppercase tracking-wider text-[#FF603D]">3 Años Consecutivos • Carnavales de Negros y Blancos</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#D9D9D9] leading-relaxed">
+              Participación durante 3 años consecutivos junto a la <strong class="text-[#F3F0E9]">Fundación Cultural Ayawasca</strong> en <strong class="text-[#A78BFA]">edición, animación, fotografía y video</strong> con las propuestas <strong class="text-[#F3F0E9]">Allpa Manta</strong>, <strong class="text-[#F3F0E9]">Zara: por los caminos del maíz, una historia de los mindalaes del Galeras</strong> y <strong class="text-[#F3F0E9]">Allpa Taki</strong>, participando en este último en la <strong class="text-[#FF603D]">edición número 100 del Carnaval de Negros y Blancos</strong> con este colectivo.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <span class="px-3 py-1.5 rounded-lg bg-[#171717] border border-[#393939] text-[11px] font-krona text-[#FF603D]">Allpa Manta</span>
+          <span class="px-3 py-1.5 rounded-lg bg-[#171717] border border-[#393939] text-[11px] font-krona text-[#A78BFA]">Zara: por los caminos del maíz, una historia de los mindalaes del Galeras</span>
+          <span class="px-3 py-1.5 rounded-lg bg-[#171717] border border-[#393939] text-[11px] font-krona text-[#F3F0E9]">Allpa Taki • Edición 100</span>
+        </div>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap gap-2 mb-10 reveal-on-scroll" id="portfolio-filters">
+        <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs font-krona">Todos</button>
+        <button data-filter="fotografia" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-krona">Fotografía</button>
+        <button data-filter="diseno3d" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-krona">Diseño 3D</button>
+        <button data-filter="animacion" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-krona">Animación</button>
+        <button data-filter="video" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-krona">Video</button>
+        <button data-filter="edicion" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-krona">Edición</button>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="portfolio-grid"></div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. CONTÁCTANOS
+       ========================================================= -->
+  <section id="contactanos" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+        <div class="lg:col-span-5 space-y-6 reveal-on-scroll">
+          <span class="text-xs font-krona uppercase tracking-widest text-[#FF603D] block">
+            Contáctanos
+          </span>
+          <h2 class="font-krona text-2xl sm:text-3xl text-[#F3F0E9] leading-snug">
+            Envía un correo y <span class="text-[#FF603D]">hablemos directamente</span>
+          </h2>
+          <p class="text-sm text-[#D9D9D9] leading-relaxed">
+            Completa el formulario para enviar un correo directo a la persona encargada de <strong class="text-[#F3F0E9]">GABDM</strong> y coordinar la comunicación contigo.
+          </p>
+
+          <div class="bg-[#242424] border border-[#393939] rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#393939] pb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-[#FF603D]/15 border border-[#FF603D] flex items-center justify-center">
+                  <i data-lucide="user-check" class="w-5 h-5 text-[#FF603D]"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-krona text-[#F3F0E9]">Encargado GABDM</div>
+                  <div class="text-[11px] text-[#A78BFA]">Contacto directo</div>
+                </div>
+              </div>
+              <button onclick="toggleRecipientEditor()" class="text-[11px] text-[#D9D9D9] hover:text-[#FF603D] underline flex items-center gap-1" title="Cambiar correo receptor">
+                <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                <span>Configurar correo</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-[#171717] border border-[#393939] flex items-center justify-center shrink-0">
+                <i data-lucide="mail" class="w-4 h-4 text-[#A78BFA]"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-[11px] text-[#D9D9D9]">Correo destino:</div>
+                <div id="display-recipient-email" class="font-krona text-xs text-[#F3F0E9] truncate">contacto@gabdm.com</div>
+              </div>
+            </div>
+
+            <div id="recipient-editor" class="hidden pt-2 border-t border-[#393939] space-y-2">
+              <label for="recipient-input" class="block text-[11px] text-[#D9D9D9]">Actualizar correo del encargado:</label>
+              <div class="flex gap-2">
+                <input type="email" id="recipient-input" value="contacto@gabdm.com" class="flex-1 bg-[#171717] border border-[#393939] focus:border-[#FF603D] rounded-lg px-3 py-2 text-xs text-[#F3F0E9] outline-none">
+                <button type="button" onclick="saveRecipientEmail()" class="px-3 py-2 rounded-lg bg-[#FF603D] text-[#F3F0E9] font-krona text-[11px]">
+                  Guardar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 reveal-on-scroll">
+          <form id="contact-form" class="bg-[#242424] border border-[#393939] rounded-2xl p-6 sm:p-8 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="nombre" class="block text-xs font-krona text-[#F3F0E9] mb-2">Tu nombre *</label>
+                <input type="text" id="nombre" required placeholder="Ej. Camila Gómez"
+                  class="w-full bg-[#171717] border border-[#393939] focus:border-[#FF603D] rounded-xl px-4 py-3 text-sm text-[#F3F0E9] placeholder-[#D9D9D9]/40 outline-none transition-colors">
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-krona text-[#F3F0E9] mb-2">Tu correo electrónico *</label>
+                <input type="email" id="email" required placeholder="tu.correo@ejemplo.com"
+                  class="w-full bg-[#171717] border border-[#393939] focus:border-[#FF603D] rounded-xl px-4 py-3 text-sm text-[#F3F0E9] placeholder-[#D9D9D9]/40 outline-none transition-colors">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="telefono" class="block text-xs font-krona text-[#F3F0E9] mb-2">Teléfono / WhatsApp</label>
+                <input type="tel" id="telefono" placeholder="+57 300 000 0000"
+                  class="w-full bg-[#171717] border border-[#393939] focus:border-[#FF603D] rounded-xl px-4 py-3 text-sm text-[#F3F0E9] placeholder-[#D9D9D9]/40 outline-none transition-colors">
+              </div>
+              <div>
+                <label for="servicio-select" class="block text-xs font-krona text-[#F3F0E9] mb-2">Área de interés *</label>
+                <select id="servicio-select" required
+                  class="w-full bg-[#171717] border border-[#393939] focus:border-[#FF603D] rounded-xl px-4 py-3 text-sm text-[#F3F0E9] outline-none transition-colors">
+                  <option value="Fotografía Profesional">Fotografía Profesional</option>
+                  <option value="Diseño y Modelado 3D">Diseño y Modelado 3D</option>
+                  <option value="Animación Digital">Animación Digital</option>
+                  <option value="Producción de Video">Producción de Video</option>
+                  <option value="Edición y Postproducción">Edición y Postproducción</option>
+                  <option value="Conversación General">Conversación General</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="mensaje" class="block text-xs font-krona text-[#F3F0E9] mb-2">Mensaje *</label>
+              <textarea id="mensaje" rows="4" required placeholder="Cuéntame en qué te puedo ayudar para ponernos en contacto..."
+                class="w-full bg-[#171717] border border-[#393939] focus:border-[#FF603D] rounded-xl px-4 py-3 text-sm text-[#F3F0E9] placeholder-[#D9D9D9]/40 outline-none transition-colors resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary w-full py-4 px-6 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-3">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>Enviar correo al encargado</span>
+            </button>
+
+            <div id="form-feedback" class="hidden p-5 rounded-xl bg-[#171717] border border-[#FF603D] space-y-3">
+              <div class="flex items-start gap-3 text-xs text-[#F3F0E9]">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#FF603D] shrink-0 mt-0.5"></i>
+                <div>
+                  <strong class="font-krona block text-xs text-[#FF603D]">¡Correo listo para enviar!</strong>
+                  <span id="feedback-detail" class="text-[#D9D9D9] mt-1 block leading-relaxed"></span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <a id="direct-mailto-btn" href="#" class="px-4 py-2 rounded-lg bg-[#FF603D] text-[#F3F0E9] font-krona text-[11px] inline-flex items-center gap-1.5">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  <span>Abrir aplicación de correo</span>
+                </a>
+                <button type="button" onclick="copyEmailContent()" class="px-4 py-2 rounded-lg bg-[#242424] border border-[#393939] hover:border-[#A78BFA] text-[#F3F0E9] text-[11px] inline-flex items-center gap-1.5">
+                  <i data-lucide="copy" class="w-3.5 h-3.5 text-[#A78BFA]"></i>
+                  <span id="copy-btn-text">Copiar mensaje</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="bg-[#171717] border-t border-[#393939] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-[#0B0B0B] border border-[#393939] flex items-center justify-center overflow-hidden">
+            <span data-gabdm-logo="footer" class="w-7 h-7 flex items-center justify-center"></span>
+          </div>
+          <span class="font-krona text-base text-[#F3F0E9]">GABDM<span class="text-[#FF603D]">.</span></span>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-6 text-xs text-[#D9D9D9]">
+          <a href="#inicio" class="hover:text-[#FF603D] transition-colors">Inicio</a>
+          <a href="#nosotros" class="hover:text-[#FF603D] transition-colors">Nosotros</a>
+          <a href="#servicios" class="hover:text-[#FF603D] transition-colors">Servicios</a>
+          <a href="#portafolio" class="hover:text-[#FF603D] transition-colors">Portafolio</a>
+          <a href="#contactanos" class="hover:text-[#FF603D] transition-colors">Contáctanos</a>
+        </div>
+
+        <p class="text-xs text-[#D9D9D9]/70 text-center md:text-right">
+          © 2026 GABDM. Todos los derechos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL: AGREGAR FOTOS O VIDEOS AL PORTAFOLIO
+       ========================================================= -->
+  <div id="upload-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-[#242424] border border-[#393939] rounded-2xl max-w-xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button onclick="closeUploadModal()" aria-label="Cerrar" class="absolute top-5 right-5 p-2 rounded-lg bg-[#171717] border border-[#393939] text-[#D9D9D9] hover:text-[#FF603D]">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="flex items-center gap-2 text-xs font-krona text-[#FF603D] mb-2">
+        <i data-lucide="image-plus" class="w-4 h-4"></i>
+        <span>GESTOR DE PORTAFOLIO</span>
+      </div>
+      <h3 class="font-krona text-xl text-[#F3F0E9] mb-2">Agregar fotos o videos</h3>
+      <p class="text-xs text-[#D9D9D9] mb-5">
+        Selecciona imágenes o videos desde tu dispositivo para publicarlos en el portafolio.
+      </p>
+
+      <form id="upload-photo-form" class="space-y-4">
+        <div id="drop-zone" onclick="document.getElementById('photo-file-input').click()" class="border-2 border-dashed border-[#393939] hover:border-[#FF603D] rounded-xl p-6 text-center cursor-pointer bg-[#171717] transition-all">
+          <input type="file" id="photo-file-input" accept="image/*,video/*" multiple class="hidden">
+          <div class="w-12 h-12 rounded-full bg-[#242424] border border-[#393939] flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="upload-cloud" class="w-6 h-6 text-[#A78BFA]"></i>
+          </div>
+          <p class="font-krona text-xs text-[#F3F0E9]">Haz clic para elegir fotos o videos o arrástralos aquí</p>
+          <p class="text-[11px] text-[#D9D9D9]/70 mt-1">Imágenes (JPG, PNG, WEBP) y videos (MP4, WEBM)</p>
+        </div>
+
+        <div id="upload-preview-container" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2.5 pt-1"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="photo-title" class="block text-xs font-krona text-[#F3F0E9] mb-1.5">Título del proyecto *</label>
+            <input type="text" id="photo-title" required placeholder="Ej. Allpa Manta - Carnaval"
+              class="w-full bg-[#171717] border border-[#393939] focus:border-[#FF603D] rounded-xl px-3.5 py-2.5 text-xs text-[#F3F0E9] outline-none">
+          </div>
+          <div>
+            <label for="photo-category" class="block text-xs font-krona text-[#F3F0E9] mb-1.5">Etiqueta / Categoría *</label>
+            <select id="photo-category"
+              class="w-full bg-[#171717] border border-[#393939] focus:border-[#FF603D] rounded-xl px-3.5 py-2.5 text-xs text-[#F3F0E9] outline-none">
+              <option value="fotografia">Fotografía</option>
+              <option value="diseno3d">Diseño 3D</option>
+              <option value="animacion">Animación</option>
+              <option value="video">Video</option>
+              <option value="edicion">Edición</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="photo-desc" class="block text-xs font-krona text-[#F3F0E9] mb-1.5">Descripción breve</label>
+          <input type="text" id="photo-desc" placeholder="Ej. Fundación Cultural Ayawasca • Carnavales de Negros y Blancos"
+            class="w-full bg-[#171717] border border-[#393939] focus:border-[#FF603D] rounded-xl px-3.5 py-2.5 text-xs text-[#F3F0E9] outline-none">
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button type="button" onclick="closeUploadModal()" class="flex-1 py-3 px-4 rounded-xl bg-[#171717] border border-[#393939] text-xs font-krona text-[#D9D9D9] hover:text-[#F3F0E9]">
+            Cancelar
+          </button>
+          <button type="submit" class="flex-1 btn-primary py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Publicar en Portafolio</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: EDITAR PROYECTO (IMAGEN, VIDEO Y ETIQUETA DESDE LA WEB)
+       ========================================================= -->
+  <div id="edit-portfolio-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-[#242424] border border-[#393939] rounded-2xl max-w-xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button onclick="closeEditPortfolioModal()" aria-label="Cerrar" class="absolute top-5 right-5 p-2 rounded-lg bg-[#171717] border border-[#393939] text-[#D9D9D9] hover:text-[#FF603D]">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="flex items-center gap-2 text-xs font-krona text-[#A78BFA] mb-2">
+        <i data-lucide="pencil" class="w-4 h-4"></i>
+        <span>EDITAR ELEMENTO DEL PORTAFOLIO</span>
+      </div>
+      <h3 class="font-krona text-xl text-[#F3F0E9] mb-4">Cambiar imagen, video o etiqueta</h3>
+
+      <form id="edit-portfolio-form" class="space-y-4">
+        <input type="hidden" id="edit-item-id">
+
+        <!-- Vista previa actual del medio -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-krona text-[#F3F0E9]">Imagen o video actual</span>
+            <button type="button" onclick="clearEditMedia()" class="text-[11px] text-[#FF603D] hover:underline flex items-center gap-1">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Quitar imagen / video</span>
+            </button>
+          </div>
+          <div id="edit-media-preview" class="w-full h-44 rounded-xl bg-[#171717] border border-[#393939] flex items-center justify-center overflow-hidden"></div>
+        </div>
+
+        <!-- Subir nueva imagen o video o pegar URL -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="edit-media-file" class="block text-xs font-krona text-[#F3F0E9] mb-1.5">Subir nueva foto o video</label>
+            <input type="file" id="edit-media-file" accept="image/*,video/*"
+              class="w-full bg-[#171717] border border-[#393939] rounded-xl px-3 py-2 text-[11px] text-[#D9D9D9] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-krona file:bg-[#FF603D] file:text-[#F3F0E9]">
+          </div>
+          <div>
+            <label for="edit-media-url" class="block text-xs font-krona text-[#F3F0E9] mb-1.5">O enlace (URL) de foto / video</label>
+            <input type="text" id="edit-media-url" placeholder="https://... o video.mp4"
+              class="w-full bg-[#171717] border border-[#393939] focus:border-[#FF603D] rounded-xl px-3 py-2 text-xs text-[#F3F0E9] outline-none">
+          </div>
+        </div>
+
+        <!-- Etiqueta / Categoría y Título -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="edit-category" class="block text-xs font-krona text-[#F3F0E9] mb-1.5">Etiqueta / Categoría *</label>
+            <select id="edit-category"
+              class="w-full bg-[#171717] border border-[#393939] focus:border-[#FF603D] rounded-xl px-3.5 py-2.5 text-xs text-[#F3F0E9] outline-none">
+              <option value="fotografia">Fotografía</option>
+              <option value="diseno3d">Diseño 3D</option>
+              <option value="animacion">Animación</option>
+              <option value="video">Video</option>
+              <option value="edicion">Edición</option>
+            </select>
+          </div>
+          <div>
+            <label for="edit-title" class="block text-xs font-krona text-[#F3F0E9] mb-1.5">Título *</label>
+            <input type="text" id="edit-title" required
+              class="w-full bg-[#171717] border border-[#393939] focus:border-[#FF603D] rounded-xl px-3.5 py-2.5 text-xs text-[#F3F0E9] outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label for="edit-desc" class="block text-xs font-krona text-[#F3F0E9] mb-1.5">Descripción</label>
+          <textarea id="edit-desc" rows="2"
+            class="w-full bg-[#171717] border border-[#393939] focus:border-[#FF603D] rounded-xl px-3.5 py-2 text-xs text-[#F3F0E9] outline-none resize-none"></textarea>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button type="button" onclick="closeEditPortfolioModal()" class="flex-1 py-3 px-4 rounded-xl bg-[#171717] border border-[#393939] text-xs font-krona text-[#D9D9D9] hover:text-[#F3F0E9]">
+            Cancelar
+          </button>
+          <button type="submit" class="flex-1 btn-primary py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Guardar cambios</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: DETALLE DE SERVICIO
+       ========================================================= -->
+  <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-[#242424] border border-[#393939] rounded-2xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="closeServiceModal()" aria-label="Cerrar" class="absolute top-5 right-5 p-2 rounded-lg bg-[#171717] border border-[#393939] text-[#D9D9D9] hover:text-[#FF603D]">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="w-12 h-12 rounded-xl bg-[#171717] border border-[#393939] flex items-center justify-center mb-5">
+        <i data-lucide="layers" class="w-6 h-6 text-[#A78BFA]"></i>
+      </div>
+      <span id="modal-tag" class="text-[11px] font-krona uppercase text-[#FF603D] tracking-wider">Servicio GABDM</span>
+      <h3 id="modal-title" class="font-krona text-xl text-[#F3F0E9] mt-1 mb-3">Título del Servicio</h3>
+      <p id="modal-desc" class="text-sm text-[#D9D9D9] leading-relaxed mb-5">Descripción</p>
+
+      <div class="bg-[#171717] border border-[#393939] rounded-xl p-4 mb-6">
+        <div class="text-xs font-krona text-[#F3F0E9] mb-2.5">Entregables clave:</div>
+        <ul id="modal-deliverables" class="space-y-2 text-xs text-[#D9D9D9]"></ul>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a id="modal-cta" href="#contactanos" onclick="closeServiceModal()" class="btn-primary flex-1 py-3.5 px-5 rounded-xl text-xs text-center">
+          Contactar sobre este servicio
+        </a>
+        <button onclick="closeServiceModal()" class="py-3.5 px-5 rounded-xl bg-[#171717] border border-[#393939] text-xs font-krona text-[#D9D9D9] hover:text-[#F3F0E9]">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: VISTA PREVIA DE PORTAFOLIO
+       ========================================================= -->
+  <div id="portfolio-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-[#242424] border border-[#393939] rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="closePortfolioModal()" aria-label="Cerrar" class="absolute top-5 right-5 p-2 rounded-lg bg-[#171717] border border-[#393939] text-[#D9D9D9] hover:text-[#FF603D]">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="p-modal-cat" class="text-[11px] font-krona uppercase text-[#FF603D]">Categoría</span>
+        <span id="p-modal-subtag" class="text-[11px] font-krona uppercase text-[#A78BFA]"></span>
+      </div>
+      <h3 id="p-modal-title" class="font-krona text-xl text-[#F3F0E9] mt-1 mb-4">Proyecto</h3>
+
+      <div id="p-modal-visual" class="w-full h-72 sm:h-80 rounded-xl bg-[#171717] border border-[#393939] mb-5 flex items-center justify-center overflow-hidden"></div>
+
+      <p id="p-modal-desc" class="text-sm text-[#D9D9D9] leading-relaxed mb-6"></p>
+      <div class="flex justify-end">
+        <a href="#contactanos" onclick="closePortfolioModal()" class="btn-primary py-3 px-6 rounded-xl text-xs">
+          Escríbeme sobre este proyecto
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT
+       ========================================================= -->
+  <script>
+    lucide.createIcons();
+
+    /* 0. COMPONENTE DEL LOGOTIPO GABDM */
+    function GabdmLogoSvg(variant = 'default') {
+      const strokeWidth = variant === 'intro' ? '7.2' : '8.2';
+      const pathClass = variant === 'intro' ? 'intro-path-anim' : '';
+      return `
+        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logotipo GABDM">
+          <path
+            class="${pathClass}"
+            d="M99 37 C83 32, 62 24, 52 19 L21 72 C35 97, 68 106, 90 88 C105 75, 105 50, 88 38 C75 29, 55 32, 47 45 C41 54, 45 67, 56 70"
+            stroke="#F3F0E9"
+            stroke-width="${strokeWidth}"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      `;
+    }
+
+    document.querySelectorAll('[data-gabdm-logo]').forEach((el) => {
+      const variant = el.getAttribute('data-gabdm-logo');
+      el.innerHTML = GabdmLogoSvg(variant);
+    });
+
+    /* 1. ANIMACIÓN DE ENTRADA (INTRO SPLASH) */
+    const introSplash = document.getElementById('intro-splash');
+    let introTimer = null;
+
+    function dismissIntro() {
+      if (introTimer) {
+        clearTimeout(introTimer);
+        introTimer = null;
+      }
+      if (introSplash) {
+        introSplash.classList.add('intro-hidden');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      introTimer = setTimeout(dismissIntro, 2150);
+    });
+
+    /* 2. SCROLL REVEAL */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+
+    /* 3. MOBILE MENU */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    /* 4. PORTAFOLIO EDITABLE DESDE LA WEB (IMÁGENES, VIDEOS Y ETIQUETAS) */
+    const STORAGE_KEY_ITEMS = 'gabdm_portfolio_items_v2';
+    let currentFilter = 'all';
+    let pendingMediaList = [];
+    let editingMediaData = { type: 'none', src: '' };
+
+    const categoryLabels = {
+      fotografia: 'Fotografía',
+      diseno3d: 'Diseño 3D',
+      animacion: 'Animación',
+      video: 'Video',
+      edicion: 'Edición'
+    };
+
+    const initialPortfolioItems = [
+      {
+        id: 'ayawasca-allpa-manta',
+        category: 'fotografia',
+        badge: 'Fundación Cultural Ayawasca • 3 Años',
+        title: 'Allpa Manta — Carnavales de Negros y Blancos',
+        desc: 'Participación dentro de los 3 años consecutivos junto a la Fundación Cultural Ayawasca en los Carnavales de Negros y Blancos, abarcando fotografía, animación, video y edición.',
+        mediaType: 'image',
+        mediaSrc: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80',
+        isCustom: false
+      },
+      {
+        id: 'ayawasca-zara',
+        category: 'animacion',
+        badge: 'Fundación Cultural Ayawasca • 3 Años',
+        title: 'Zara: por los caminos del maíz, una historia de los mindalaes del Galeras — Carnavales de Negros y Blancos',
+        desc: 'Producción visual y narrativa realizada en el marco de los 3 años consecutivos junto a la Fundación Cultural Ayawasca para los Carnavales de Negros y Blancos: edición, animación, fotografía y video.',
+        mediaType: 'image',
+        mediaSrc: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80',
+        isCustom: false
+      },
+      {
+        id: 'ayawasca-allpa-taki',
+        category: 'video',
+        badge: 'Fundación Cultural Ayawasca • Edición 100',
+        title: 'Allpa Taki — Edición 100 del Carnaval de Negros y Blancos',
+        desc: 'Registro, dirección y montaje visual en los 3 años consecutivos con la Fundación Cultural Ayawasca, participando en este último en la edición número 100 del Carnaval de Negros y Blancos con este colectivo e integrando video, edición, animación y fotografía.',
+        mediaType: 'image',
+        mediaSrc: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80',
+        isCustom: false
+      },
+      {
+        id: 'ayawasca-edicion-integral',
+        category: 'edicion',
+        badge: 'Fundación Cultural Ayawasca • 3 Años',
+        title: 'Edición & Postproducción — Allpa Manta, Zara: por los caminos del maíz, una historia de los mindalaes del Galeras y Allpa Taki',
+        desc: 'Montaje, corrección de color y acabado audiovisual desarrollado durante 3 años consecutivos junto a la Fundación Cultural Ayawasca para los Carnavales de Negros y Blancos, incluyendo la participación en la edición número 100 con este colectivo en Allpa Taki.',
+        mediaType: 'image',
+        mediaSrc: 'https://images.unsplash.com/photo-1574717024653-61fd31146d6d?auto=format&fit=crop&w=900&q=80',
+        isCustom: false
+      },
+      {
+        id: 'estudio-diseno-3d',
+        category: 'diseno3d',
+        badge: 'GABDM',
+        title: 'Visualización 3D & Conceptos Digitales',
+        desc: 'Modelado tridimensional, texturizado y renderizado para proyectos creativos, productos y presentaciones digitales.',
+        mediaType: 'image',
+        mediaSrc: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80',
+        isCustom: false
+      }
+    ];
+
+    function getPortfolioItems() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_ITEMS);
+        if (saved) {
+          return JSON.parse(saved);
+        }
+      } catch (e) {}
+      localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(initialPortfolioItems));
+      return [...initialPortfolioItems];
+    }
+
+    function savePortfolioItems(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(items));
+      } catch (e) {
+        alert('El almacenamiento del navegador está lleno. Intenta usar un archivo más ligero o eliminar elementos anteriores.');
+      }
+    }
+
+    function resetPortfolioDefaults() {
+      if (confirm('¿Restaurar los proyectos iniciales y quitar los cambios guardados en este navegador?')) {
+        localStorage.setItem(STORAGE_KEY_ITEMS, JSON.stringify(initialPortfolioItems));
+        renderPortfolio();
+      }
+    }
+
+    function renderMediaHtml(mediaType, mediaSrc, title, isModal = false) {
+      if (mediaType === 'video' && mediaSrc) {
+        return `<video src="${mediaSrc}" controls ${isModal ? 'autoplay' : 'muted loop'} playsinline class="w-full h-full object-cover"></video>`;
+      }
+      if (mediaType === 'image' && mediaSrc) {
+        return `<img src="${mediaSrc}" alt="${title}" class="w-full h-full object-cover ${isModal ? 'object-contain' : 'group-hover:scale-105 transition-transform duration-500'}">`;
+      }
+      return `
+        <div class="w-full h-full flex flex-col items-center justify-center text-center p-6 text-[#D9D9D9]/60">
+          <i data-lucide="image-off" class="w-8 h-8 mb-2 text-[#A78BFA]"></i>
+          <span class="text-xs font-krona">Sin imagen ni video</span>
+        </div>
+      `;
+    }
+
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolio-grid');
+      const allItems = getPortfolioItems();
+
+      const filtered = currentFilter === 'all'
+        ? allItems
+        : allItems.filter(item => item.category === currentFilter);
+
+      grid.innerHTML = filtered.map(item => {
+        const catName = categoryLabels[item.category] || item.category;
+        const visualContent = renderMediaHtml(item.mediaType, item.mediaSrc, item.title, false);
+
+        const actionButtons = `
+          <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5">
+            <button onclick="openEditPortfolioModal(event, '${item.id}')" title="Editar foto, video o etiqueta" class="p-2 rounded-lg bg-[#171717]/90 border border-[#393939] hover:border-[#A78BFA] text-[#F3F0E9] hover:text-[#A78BFA] transition-colors">
+              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="deletePortfolioItem(event, '${item.id}')" title="Eliminar elemento" class="p-2 rounded-lg bg-[#171717]/90 border border-[#393939] hover:border-[#FF603D] text-[#D9D9D9] hover:text-[#FF603D] transition-colors">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `;
+
+        const originLabel = item.badge || (item.isCustom ? 'Agregado desde la web' : 'GABDM');
+
+        return `
+          <div onclick="openPortfolioModal('${item.id}')" class="portfolio-item cursor-pointer group bg-[#242424] border border-[#393939] hover:border-[#FF603D] rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-56 bg-[#171717] relative overflow-hidden border-b border-[#393939]">
+              <span class="absolute top-3 right-3 z-10 text-[10px] font-krona px-3 py-1 rounded-full bg-[#242424]/95 border border-[#393939] text-[#FF603D]">
+                ${catName}
+              </span>
+              ${actionButtons}
+              ${visualContent}
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-krona text-sm sm:text-base text-[#F3F0E9] group-hover:text-[#FF603D] transition-colors leading-snug">
+                  ${item.title}
+                </h3>
+                <p class="text-xs text-[#D9D9D9] mt-2 leading-relaxed line-clamp-2">
+                  ${item.desc || 'Proyecto visual desarrollado por GABDM.'}
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#393939] flex items-center justify-between gap-2 text-[11px] text-[#A78BFA]">
+                <span class="truncate">${originLabel}</span>
+                <span class="flex items-center gap-1 shrink-0">Ver detalle <i data-lucide="maximize-2" class="w-3 h-3"></i></span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    document.querySelectorAll('#portfolio-filters .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#portfolio-filters .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        renderPortfolio();
+      });
+    });
+
+    /* MODAL AGREGAR FOTOS O VIDEOS */
+    const uploadModal = document.getElementById('upload-modal');
+    const photoFileInput = document.getElementById('photo-file-input');
+    const dropZone = document.getElementById('drop-zone');
+    const previewContainer = document.getElementById('upload-preview-container');
+
+    function openUploadModal() {
+      pendingMediaList = [];
+      previewContainer.innerHTML = '';
+      previewContainer.classList.add('hidden');
+      document.getElementById('upload-photo-form').reset();
+      uploadModal.classList.remove('hidden');
+      uploadModal.classList.add('flex');
+    }
+
+    function closeUploadModal() {
+      uploadModal.classList.add('hidden');
+      uploadModal.classList.remove('flex');
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxDim = 1100;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readVideoFile(file) {
+      return new Promise((resolve, reject) => {
+        if (file.size > 15 * 1024 * 1024) {
+          alert('Para guardar el video en el navegador sin saturarlo, procura que pese menos de 15 MB.');
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleSelectedFiles(files) {
+      const validFiles = Array.from(files).filter(f => f.type.startsWith('image/') || f.type.startsWith('video/'));
+      if (validFiles.length === 0) return;
+
+      for (const file of validFiles) {
+        if (file.type.startsWith('video/')) {
+          const vidSrc = await readVideoFile(file);
+          pendingMediaList.push({ mediaType: 'video', mediaSrc: vidSrc });
+        } else {
+          const imgSrc = await compressImageFile(file);
+          pendingMediaList.push({ mediaType: 'image', mediaSrc: imgSrc });
+        }
+      }
+
+      const titleInput = document.getElementById('photo-title');
+      if (!titleInput.value && validFiles[0]) {
+        const cleanName = validFiles[0].name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
+        titleInput.value = cleanName.charAt(0).toUpperCase() + cleanName.slice(1);
+      }
+
+      if (validFiles[0].type.startsWith('video/')) {
+        document.getElementById('photo-category').value = 'video';
+      }
+
+      renderUploadPreviews();
+    }
+
+    function renderUploadPreviews() {
+      if (pendingMediaList.length === 0) {
+        previewContainer.classList.add('hidden');
+        return;
+      }
+      previewContainer.classList.remove('hidden');
+      previewContainer.innerHTML = pendingMediaList.map((media, idx) => `
+        <div class="relative h-20 rounded-lg overflow-hidden border border-[#393939] bg-[#171717]">
+          ${media.mediaType === 'video'
+            ? `<video src="${media.mediaSrc}" muted class="w-full h-full object-cover"></video>`
+            : `<img src="${media.mediaSrc}" class="w-full h-full object-cover">`}
+          <button type="button" onclick="removePendingMedia(${idx})" class="absolute top-1 right-1 bg-[#171717]/90 text-[#FF603D] rounded p-0.5">
+            <i data-lucide="x" class="w-3 h-3"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function removePendingMedia(index) {
+      pendingMediaList.splice(index, 1);
+      renderUploadPreviews();
+    }
+
+    photoFileInput.addEventListener('change', (e) => handleSelectedFiles(e.target.files));
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('drop-zone-active');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drop-zone-active'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('drop-zone-active');
+      handleSelectedFiles(e.dataTransfer.files);
+    });
+
+    document.getElementById('upload-photo-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (pendingMediaList.length === 0) {
+        alert('Por favor selecciona al menos una foto o video para agregar al portafolio.');
+        return;
+      }
+
+      const baseTitle = document.getElementById('photo-title').value.trim();
+      const category = document.getElementById('photo-category').value;
+      const desc = document.getElementById('photo-desc').value.trim() || 'Producción visual agregada desde la web de GABDM.';
+
+      const existing = getPortfolioItems();
+      const newItems = pendingMediaList.map((media, idx) => ({
+        id: 'custom-' + Date.now() + '-' + idx,
+        category,
+        title: pendingMediaList.length > 1 ? `${baseTitle} (${idx + 1})` : baseTitle,
+        desc,
+        mediaType: media.mediaType,
+        mediaSrc: media.mediaSrc,
+        isCustom: true
+      }));
+
+      savePortfolioItems([...newItems, ...existing]);
+      closeUploadModal();
+      renderPortfolio();
+    });
+
+    function deletePortfolioItem(event, id) {
+      event.stopPropagation();
+      const updated = getPortfolioItems().filter(item => item.id !== id);
+      savePortfolioItems(updated);
+      renderPortfolio();
+    }
+
+    /* MODAL EDITAR ELEMENTO EXISTENTE */
+    const editPortfolioModal = document.getElementById('edit-portfolio-modal');
+
+    function updateEditMediaPreview() {
+      const box = document.getElementById('edit-media-preview');
+      box.innerHTML = renderMediaHtml(editingMediaData.type, editingMediaData.src, 'Vista previa', false);
+      lucide.createIcons();
+    }
+
+    function openEditPortfolioModal(event, id) {
+      event.stopPropagation();
+      const item = getPortfolioItems().find(i => i.id === id);
+      if (!item) return;
+
+      document.getElementById('edit-item-id').value = item.id;
+      document.getElementById('edit-category').value = item.category;
+      document.getElementById('edit-title').value = item.title;
+      document.getElementById('edit-desc').value = item.desc || '';
+      document.getElementById('edit-media-file').value = '';
+      document.getElementById('edit-media-url').value = (item.mediaSrc && item.mediaSrc.startsWith('http')) ? item.mediaSrc : '';
+
+      editingMediaData = {
+        type: item.mediaType || 'none',
+        src: item.mediaSrc || ''
+      };
+      updateEditMediaPreview();
+
+      editPortfolioModal.classList.remove('hidden');
+      editPortfolioModal.classList.add('flex');
+    }
+
+    function closeEditPortfolioModal() {
+      editPortfolioModal.classList.add('hidden');
+      editPortfolioModal.classList.remove('flex');
+    }
+
+    function clearEditMedia() {
+      editingMediaData = { type: 'none', src: '' };
+      document.getElementById('edit-media-file').value = '';
+      document.getElementById('edit-media-url').value = '';
+      updateEditMediaPreview();
+    }
+
+    document.getElementById('edit-media-file').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.type.startsWith('video/')) {
+        const vidSrc = await readVideoFile(file);
+        editingMediaData = { type: 'video', src: vidSrc };
+      } else if (file.type.startsWith('image/')) {
+        const imgSrc = await compressImageFile(file);
+        editingMediaData = { type: 'image', src: imgSrc };
+      }
+      document.getElementById('edit-media-url').value = '';
+      updateEditMediaPreview();
+    });
+
+    document.getElementById('edit-media-url').addEventListener('input', (e) => {
+      const url = e.target.value.trim();
+      if (!url) return;
+      const isVid = /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url);
+      editingMediaData = { type: isVid ? 'video' : 'image', src: url };
+      updateEditMediaPreview();
+    });
+
+    document.getElementById('edit-portfolio-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('edit-item-id').value;
+      const category = document.getElementById('edit-category').value;
+      const title = document.getElementById('edit-title').value.trim();
+      const desc = document.getElementById('edit-desc').value.trim();
+      const urlInput = document.getElementById('edit-media-url').value.trim();
+
+      if (urlInput && (!editingMediaData.src || editingMediaData.src.startsWith('http'))) {
+        const isVid = /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(urlInput);
+        editingMediaData = { type: isVid ? 'video' : 'image', src: urlInput };
+      }
+
+      const items = getPortfolioItems().map(item => {
+        if (item.id !== id) return item;
+        return {
+          ...item,
+          category,
+          title,
+          desc,
+          mediaType: editingMediaData.src ? editingMediaData.type : 'none',
+          mediaSrc: editingMediaData.src || ''
+        };
+      });
+
+      savePortfolioItems(items);
+      closeEditPortfolioModal();
+      renderPortfolio();
+    });
+
+    /* MODAL VISTA PREVIA */
+    const portfolioModal = document.getElementById('portfolio-modal');
+    function openPortfolioModal(id) {
+      const item = getPortfolioItems().find(i => i.id === id);
+      if (!item) return;
+
+      document.getElementById('p-modal-cat').textContent = categoryLabels[item.category] || item.category;
+      document.getElementById('p-modal-subtag').textContent = item.badge ? `• ${item.badge}` : '';
+      document.getElementById('p-modal-title').textContent = item.title;
+      document.getElementById('p-modal-desc').textContent = item.desc;
+
+      const visualEl = document.getElementById('p-modal-visual');
+      visualEl.innerHTML = renderMediaHtml(item.mediaType, item.mediaSrc, item.title, true);
+      lucide.createIcons();
+
+      portfolioModal.classList.remove('hidden');
+      portfolioModal.classList.add('flex');
+    }
+
+    function closePortfolioModal() {
+      const vid = portfolioModal.querySelector('video');
+      if (vid) vid.pause();
+      portfolioModal.classList.add('hidden');
+      portfolioModal.classList.remove('flex');
+    }
+
+    /* 5. SERVICE MODAL */
+    const servicesData = {
+      fotografia: {
+        tag: 'Servicio 01 • Fotografía',
+        title: 'Fotografía Profesional',
+        desc: 'Creamos imágenes nítidas, expresivas y alineadas con la identidad de tu proyecto para fortalecer su presencia en web y redes.',
+        deliverables: [
+          'Sesión fotográfica en estudio, locación o puesta en escena',
+          'Fotografía de producto, retrato y propuestas culturales',
+          'Revelado digital, corrección de color y entrega en alta resolución'
+        ],
+        selectValue: 'Fotografía Profesional'
+      },
+      diseno3d: {
+        tag: 'Servicio 02 • Diseño 3D',
+        title: 'Diseño y Modelado 3D',
+        desc: 'Transformamos ideas o productos en modelos tridimensionales detallados que permiten mostrar cada ángulo con claridad.',
+        deliverables: [
+          'Modelado 3D de productos, objetos o escenas digitales',
+          'Texturizado e iluminación de estudio virtual',
+          'Renders en alta definición listos para uso digital'
+        ],
+        selectValue: 'Diseño y Modelado 3D'
+      },
+      animacion: {
+        tag: 'Servicio 03 • Animación',
+        title: 'Animación Digital',
+        desc: 'Damos movimiento a tu identidad o relato mediante motion graphics y animación diseñada para captar la atención.',
+        deliverables: [
+          'Motion graphics explicativos, promocionales y narrativos',
+          'Animación de logotipos y elementos gráficos',
+          'Secuencias animadas optimizadas para difusión'
+        ],
+        selectValue: 'Animación Digital'
+      },
+      video: {
+        tag: 'Servicio 04 • Video',
+        title: 'Producción de Video',
+        desc: 'Planificamos y grabamos piezas audiovisuales que comunican identidad, cercanía y profesionalismo.',
+        deliverables: [
+          'Registro audiovisual de propuestas culturales, eventos y marcas',
+          'Videos promocionales y cápsulas de alto alcance',
+          'Grabación en alta definición con dirección visual'
+        ],
+        selectValue: 'Producción de Video'
+      },
+      edicion: {
+        tag: 'Servicio 05 • Edición',
+        title: 'Edición y Postproducción',
+        desc: 'Refinamos el ritmo, color y sonido de tus grabaciones para convertirlas en piezas audiovisuales fluidas y listas para publicar.',
+        deliverables: [
+          'Montaje narrativo dinámico y transiciones limpias',
+          'Corrección de color y diseño sonoro',
+          'Exportación en distintos formatos digitales'
+        ],
+        selectValue: 'Edición y Postproducción'
+      }
+    };
+
+    const serviceModal = document.getElementById('service-modal');
+    function openServiceModal(key) {
+      const data = servicesData[key];
+      if (!data) return;
+
+      document.getElementById('modal-tag').textContent = data.tag;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-desc').textContent = data.desc;
+
+      const list = document.getElementById('modal-deliverables');
+      list.innerHTML = data.deliverables.map(item =>
+        `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#FF603D] mt-1.5 shrink-0"></span><span>${item}</span></li>`
+      ).join('');
+
+      document.getElementById('modal-cta').onclick = () => {
+        document.getElementById('servicio-select').value = data.selectValue;
+        closeServiceModal();
+      };
+
+      serviceModal.classList.remove('hidden');
+      serviceModal.classList.add('flex');
+    }
+
+    function closeServiceModal() {
+      serviceModal.classList.add('hidden');
+      serviceModal.classList.remove('flex');
+    }
+
+    /* 6. CONTÁCTANOS: ENVÍO DE CORREO */
+    const STORAGE_KEY_RECIPIENT = 'gabdm_recipient_email_v1';
+    let lastFormattedEmailBody = '';
+
+    function getRecipientEmail() {
+      return localStorage.getItem(STORAGE_KEY_RECIPIENT) || 'contacto@gabdm.com';
+    }
+
+    function initRecipientEmail() {
+      const saved = getRecipientEmail();
+      document.getElementById('display-recipient-email').textContent = saved;
+      document.getElementById('recipient-input').value = saved;
+    }
+
+    function toggleRecipientEditor() {
+      document.getElementById('recipient-editor').classList.toggle('hidden');
+    }
+
+    function saveRecipientEmail() {
+      const val = document.getElementById('recipient-input').value.trim();
+      if (!val || !val.includes('@')) {
+        alert('Ingresa un correo electrónico válido.');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY_RECIPIENT, val);
+      document.getElementById('display-recipient-email').textContent = val;
+      document.getElementById('recipient-editor').classList.add('hidden');
+    }
+
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const telefono = document.getElementById('telefono').value.trim() || 'No especificado';
+      const servicio = document.getElementById('servicio-select').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+      const recipient = getRecipientEmail();
+
+      const subject = `Nuevo contacto web GABDM - ${servicio} (${nombre})`;
+      const body =
+`Hola GABDM,
+
+Has recibido un nuevo mensaje desde la página web:
+
+• Nombre: ${nombre}
+• Correo de contacto: ${email}
+• Teléfono / WhatsApp: ${telefono}
+• Área de interés: ${servicio}
+
+Mensaje:
+${mensaje}
+
+---
+Enviado desde el portal web de GABDM.`;
+
+      lastFormattedEmailBody = `Para: ${recipient}\nAsunto: ${subject}\n\n${body}`;
+
+      const mailtoLink = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      const feedback = document.getElementById('form-feedback');
+      const feedbackDetail = document.getElementById('feedback-detail');
+      const directBtn = document.getElementById('direct-mailto-btn');
+
+      feedbackDetail.textContent = `Tu mensaje sobre "${servicio}" está listo para enviarse a ${recipient} para coordinar la comunicación.`;
+      directBtn.href = mailtoLink;
+      feedback.classList.remove('hidden');
+
+      window.location.href = mailtoLink;
+    });
+
+    function copyEmailContent() {
+      if (!lastFormattedEmailBody) return;
+      navigator.clipboard.writeText(lastFormattedEmailBody).then(() => {
+        const btnText = document.getElementById('copy-btn-text');
+        btnText.textContent = '¡Copiado!';
+        setTimeout(() => {
+          btnText.textContent = 'Copiar mensaje';
+        }, 2000);
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        dismissIntro();
+        closeServiceModal();
+        closePortfolioModal();
+        closeUploadModal();
+        closeEditPortfolioModal();
+      }
+    });
+
+    initRecipientEmail();
+    renderPortfolio();
+  </script>
+</body>
+</html>
